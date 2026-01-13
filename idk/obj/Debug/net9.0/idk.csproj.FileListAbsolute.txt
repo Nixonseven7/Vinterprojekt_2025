@@ -42,3 +42,4 @@ C:\Users\nixon.berglindstran\Desktop\skol code\Vinterprojekt_2025\idk\obj\Debug\
 C:\Users\nixon.berglindstran\Desktop\skol code\Vinterprojekt_2025\idk\obj\Debug\net9.0\idk.pdb
 C:\Users\nixon.berglindstran\Desktop\skol code\Vinterprojekt_2025\idk\obj\Debug\net9.0\idk.genruntimeconfig.cache
 C:\Users\nixon.berglindstran\Desktop\skol code\Vinterprojekt_2025\idk\obj\Debug\net9.0\ref\idk.dll
+C:\Users\nixon.berglindstran\Desktop\skol code\Vinterprojekt_2025\idk\obj\Debug\net9.0\idk.sourcelink.json

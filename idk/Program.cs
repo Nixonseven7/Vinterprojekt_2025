@@ -9,8 +9,9 @@ int con = 0;
 int wis = 0;
 int intel = 0;
 int cha = 0;
-int statpoints = Random.Shared.Next(15, 18);
+int statpoints = Random.Shared.Next(20, 121);
 
+List<string> pathencounters = ["troll", "humming", "soot", "snake", "wizard", "bear", "doppleganger", "snail", "girl", "breeze", "ringworms"];
 
 int Sleep = 50;
 string print(string print)
@@ -50,14 +51,21 @@ List<string> items = [];
 print("the game name for now nothing.");
 Console.WriteLine();
 Console.Write("???: "); print("Welcome! to the game, is this your first time playing?");
-Console.ReadLine();
-Console.Write("???: "); print("HAHAHA I was just kidding I dont care about whatever you might say, Now Tell me which difficulty do you want: Easy, Medium or Hard? Choose wisely ");
-string firstanswer = Console.ReadLine().ToLower();
-if (firstanswer == "")
+string answer1 = Console.ReadLine();
+if (answer1 == "")
+{
+    Console.Write("???: "); print("Wow how did you know that i dont care about what you say?");
+}
+else if (answer1 != "")
+{
+    Console.Write("???: "); print("HAHAHA I was just kidding I dont care about whatever you might say, Now Tell me which difficulty do you want: Easy, Medium or Hard? Choose wisely ");
+}
+string answer2 = Console.ReadLine().ToLower();
+if (answer2 == "")
 {
     Console.Write("???: "); print("Your smarter than you look, you cant actually choose difficulty I was testing if you were listening. its like life its all a game of luck and how you use that luck.");
 }
-else if (firstanswer != "")
+else if (answer2 != "")
 {
     Console.Write("???: "); print("HAHAHA you fell for it again I said I dont care about what you say.");
 }
@@ -86,8 +94,11 @@ Console.WriteLine("-------------------------------------------------------------
 
 Console.WriteLine();
 print("- You press on your name in the window and another window pops up with a keybord that says ¨What is your name:¨");
+
 print("- You write the name:"); Console.Write(" "); Console.ReadLine();
-print("- The window closes and now its only the first window left, You press on Stats and another window opens");
+Thread.Sleep(1000);
+Console.Clear();
+print("- The window closed and now its only the first window left, You press on Stats and another window opens");
 Console.WriteLine();
 Console.WriteLine();
 
@@ -122,8 +133,9 @@ while (success == true)
     if (statpoints - amountstr < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success = true;
     }
-    else if (amountstr <= 20 && amountstr > 0)
+    else if (amountstr <= 20 && amountstr >= 0)
     {
         str = amountstr;
         print("- You allocated " + str + " into Strength, You then go on to the next stat");
@@ -147,8 +159,9 @@ while (success2 == true)
     if (statpoints - amountdex < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success2 = true;
     }
-    else if (amountdex <= 20 && amountdex > 0)
+    else if (amountdex <= 20 && amountdex >= 0)
     {
         dex = amountdex;
         print("- You allocated " + dex + " into Dextertiy, You then go on to the next stat");
@@ -172,8 +185,9 @@ while (success3 == true)
     if (statpoints - amountcon < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success3 = true;
     }
-    else if (amountcon <= 20 && amountcon > 0)
+    else if (amountcon <= 20 && amountcon >= 0)
     {
         con = amountcon;
         print("- You allocated " + con + " into Constitution, You then go on to the next stat");
@@ -197,8 +211,9 @@ while (success4 == true)
     if (statpoints - amountwis < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success4 = true;
     }
-    else if (amountwis <= 20 && amountwis > 0)
+    else if (amountwis <= 20 && amountwis >= 0)
     {
         wis = amountwis;
         print("- You allocated " + wis + " into Wisdom, You then go on to the next stat");
@@ -222,8 +237,9 @@ while (success5 == true)
     if (statpoints - amountint < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success5 = true;
     }
-    else if (amountint <= 20 && amountint > 0)
+    else if (amountint <= 20 && amountint >= 0)
     {
         intel = amountint;
         print("- You allocated " + intel + " into Intelligence, You then go on to the next stat");
@@ -247,8 +263,9 @@ while (success6 == true)
     if (statpoints - amountcha < 0)
     {
         print("- you realise that you dont have enough statpoints, and try something else");
+        success6 = true;
     }
-    else if (amountcha <= 20 && amountcha > 0)
+    else if (amountcha <= 20 && amountcha >= 0)
     {
         cha = amountcha;
         print("- You allocated " + cha + " into Charisma, You then go on to the next stat");
@@ -256,10 +273,32 @@ while (success6 == true)
         break;
     }
 }
+Console.Clear();
+print("- The window refreshed and now its says your new found stats");
+Console.WriteLine();
+Console.WriteLine();
 
 
-Console.WriteLine("nice stats");
+Thread.Sleep(500);
+Console.WriteLine("----------------");
+Console.WriteLine("Str: " + str + " +");
+Console.WriteLine("Dex: " + dex + " +");
+Console.WriteLine("Con: " + con + " +");
+Console.WriteLine("Wis: " + wis + " +");
+Console.WriteLine("Int: " + intel + " +");
+Console.WriteLine("Cha: " + cha + " +");
+Console.WriteLine("Stat points: " + statpoints);
+Console.WriteLine("----------------");
 
+Console.WriteLine();
+Console.WriteLine();
+print("- Looking good");
+
+
+
+
+
+dicerolldice();
 
 
 
