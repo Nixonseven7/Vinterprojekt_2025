@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Numerics;
+using System.Security.Cryptography.X509Certificates;
 using Raylib_cs;
 
 
@@ -12,6 +13,8 @@ int cha = 0;
 int statpoints = Random.Shared.Next(20, 121);
 
 List<string> pathencounters = ["troll", "humming", "soot", "snake", "wizard", "bear", "doppleganger", "snail", "girl", "breeze", "ringworms"];
+List<string> paths = ["", ""];
+List<string> items = [];
 
 int Sleep = 50;
 string print(string print)
@@ -35,18 +38,6 @@ string print(string print)
     return print;
 }
 // lånar denna av simon, för den underlättar mitt liv :)
-
-
-List<int> dicerolls_str = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-List<int> dicerolls_dex = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-List<int> dicerolls_con = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-List<int> dicerolls_wis = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-List<int> dicerolls_intel = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-List<int> dicerolls_cha = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,];
-
-List<string> encounters = ["trap room", ""];
-List<string> items = [];
-
 
 print("the game name for now nothing.");
 Console.WriteLine();
@@ -325,495 +316,150 @@ static void dicerolldice()
     if (diceroll == "roll")
 
     {
-        int roll = Random.Shared.Next(20);
+        int roll = Random.Shared.Next(1, 21);
         d20.Draw(roll);
 
-        if (roll == 0)
+        if (roll == 1)
         {
-
-            d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.DrawD20red();
+            d20.Draw1();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
 
-        else if (roll == 1)
-        {
-
-            d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
-            Console.WriteLine($"You rolled a {roll}");
-        }
         else if (roll == 2)
         {
 
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw2();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 3)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw3();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 4)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw4();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 5)
         {
 
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw5();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 6)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw6();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 7)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw7();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 8)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw8();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 9)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw9();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 10)
         {
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw10();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 11)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw11();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 12)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw12();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 13)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw13();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 14)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw14();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 15)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw15();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 16)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw16();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 17)
         {
-
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw17();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 18)
         {
             d20.DrawD20();
-            Raylib.DrawLine(399, 279, 399, 309, Color.Black);
-            Raylib.DrawLine(400, 280, 400, 310, Color.Black);
-            Raylib.DrawLine(401, 281, 401, 311, Color.Black);
-
-            Raylib.DrawLine(400, 279, 390, 289, Color.Black);
-            Raylib.DrawLine(400, 280, 390, 290, Color.Black);
-            Raylib.DrawLine(400, 281, 390, 291, Color.Black);
-
-            Raylib.DrawLine(390, 309, 410, 309, Color.Black);
-            Raylib.DrawLine(390, 310, 410, 310, Color.Black);
-            Raylib.DrawLine(390, 311, 410, 311, Color.Black);
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.Draw18();
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
         else if (roll == 19)
         {
             d20.DrawD20();
+            d20.Draw19();
+            d20.EndDrawing();
+            Console.WriteLine($"You rolled a {roll}");
+        }
+        else if (roll == 20)
+        {
+            d20.DrawD20green();
             d20.Draw20();
-
-            // Raylib.DrawPixel(400, 300, Color.DarkGray); if i want to make it one pixel at a time ;(
-            Raylib.EndDrawing();
-
-            Thread.Sleep(3000);
-            Raylib.CloseWindow();
-            Console.Clear();
-            roll++;
+            d20.EndDrawing();
             Console.WriteLine($"You rolled a {roll}");
         }
 
