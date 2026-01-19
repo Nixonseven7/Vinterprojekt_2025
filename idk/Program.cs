@@ -13,8 +13,8 @@ int cha = 0;
 int statpoints = Random.Shared.Next(20, 121);
 
 List<string> pathencounters = ["troll", "humming", "soot", "snake", "wizard", "bear", "doppleganger", "snail", "girl", "breeze", "ringworms"];
-List<string> paths = ["", ""];
-List<string> items = [];
+List<string> paths = ["left","middle","right"];
+List<string> items = ["gold", "silver", "copper"];
 
 int Sleep = 50;
 string print(string print)
@@ -249,7 +249,7 @@ while (success6 == true)
     if (success6 == false && amountcha == 0 || amountcha > 20 || amountcha > 20)
     {
         print("- Hhm I Said, You begin to allocate your stats you start with giving Charisma ");
-        success2 = true;
+        success6 = true;
     }
     if (statpoints - amountcha < 0)
     {
@@ -283,13 +283,53 @@ Console.WriteLine("----------------");
 
 Console.WriteLine();
 Console.WriteLine();
-print("- Looking good");
 
+
+pathing.pathchoose();
 
 
 
 
 dicerolldice();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
