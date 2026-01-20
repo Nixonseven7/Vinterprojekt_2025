@@ -31,14 +31,18 @@ public class pathing
             print($"As you look up you see {pathsamount} path");
             print("do you go there yes or yes");
             string yesoryes = Console.ReadLine().ToLower();
+            while (yesoryes != "yes")
+            {
+            if (yesoryes != "yes")
+            {
+                print("Are you alright in your head? It says yes or yes I think that is pretty clear?? So wanna try again.");
+                yesoryes = Console.ReadLine().ToLower();
+            }   
+            }
             if (yesoryes == "yes")
             {
                 print("- You walk towards the only path available.");
 
-            }
-            else if (yesoryes != "yes")
-            {
-                print("Are you alright in your head? It says yes or yes I think that is pretty clear?? So wanna try again.");
             }
             Console.ReadLine();
         }

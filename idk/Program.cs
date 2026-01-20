@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Numerics;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
 using Raylib_cs;
 
 
@@ -13,7 +14,7 @@ int cha = 0;
 int statpoints = Random.Shared.Next(20, 121);
 
 List<string> pathencounters = ["troll", "humming", "soot", "snake", "wizard", "bear", "doppleganger", "snail", "girl", "breeze", "ringworms"];
-List<string> paths = ["left","middle","right"];
+List<string> paths = ["left", "middle", "right"];
 List<string> items = ["gold", "silver", "copper"];
 
 int Sleep = 50;
@@ -86,7 +87,39 @@ Console.WriteLine("-------------------------------------------------------------
 Console.WriteLine();
 print("- You press on your name in the window and another window pops up with a keybord that says ¨What is your name:¨");
 
-print("- You write the name:"); Console.Write(" "); Console.ReadLine();
+print("- You write the name:"); Console.Write(" ");
+bool namesucces = true;
+string name = "";
+
+while (namesucces == true)
+{
+    name = Console.ReadLine();
+    namesucces = int.TryParse(name, out int H);
+
+    if (namesucces == true)
+    {
+        print("- I said you Write your name!");
+    }
+
+    if (name.Length < 1)
+    {
+        print("- Your name cannot be that short.");
+        namesucces = true;
+    }
+
+    if (name.Length > 12)
+    {
+        print("- Okay your name cannot be that long.");
+        namesucces = true;
+    }
+
+    else if (name.Length >= 1 && name.Length <= 12)
+    {
+
+    }
+}
+
+
 Thread.Sleep(1000);
 Console.Clear();
 print("- The window closed and now its only the first window left, You press on Stats and another window opens");
@@ -109,7 +142,6 @@ Console.WriteLine("----------------");
 Console.WriteLine();
 Console.WriteLine();
 
-
 print("- You begin to allocate your stats (max 20, min 1), you start with giving your Strength"); Console.Write(" ");
 bool success = true;
 while (success == true)
@@ -126,17 +158,22 @@ while (success == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success = true;
     }
-    else if (amountstr <= 20 && amountstr >= 0)
+    else if (amountstr <= 20 && amountstr >= 1)
     {
         str = amountstr;
         print("- You allocated " + str + " into Strength, You then go on to the next stat");
         statpoints -= amountstr;
+        print("- You now have " + statpoints + " statpoints left");
         break;
+    }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
     }
 
 }
 
-print("- You begin to allocate your next stat (max 20, min ), giving your dexterity"); Console.Write(" ");
+print("- You begin to allocate your next stat (max 20, min 1), giving your dexterity"); Console.Write(" ");
 bool success2 = true;
 while (success2 == true)
 {
@@ -152,17 +189,22 @@ while (success2 == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success2 = true;
     }
-    else if (amountdex <= 20 && amountdex >= 0)
+    else if (amountdex <= 20 && amountdex >= 1)
     {
         dex = amountdex;
         print("- You allocated " + dex + " into Dextertiy, You then go on to the next stat");
         statpoints -= amountdex;
+        print("- You now have " + statpoints + " statpoints left");
         break;
+    }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
     }
 
 }
 
-print("- You begin to allocate your next stat (max 20, min ), giving your Constitution"); Console.Write(" ");
+print("- You begin to allocate your next stat (max 20, min 1), giving your Constitution"); Console.Write(" ");
 bool success3 = true;
 while (success3 == true)
 {
@@ -178,17 +220,22 @@ while (success3 == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success3 = true;
     }
-    else if (amountcon <= 20 && amountcon >= 0)
+    else if (amountcon <= 20 && amountcon >= 1)
     {
         con = amountcon;
         print("- You allocated " + con + " into Constitution, You then go on to the next stat");
         statpoints -= amountcon;
+        print("- You now have " + statpoints + " statpoints left");
         break;
+    }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
     }
 
 }
 
-print("- You begin to allocate your next stat (max 20, min ), Wisdom"); Console.Write(" ");
+print("- You begin to allocate your next stat (max 20, min 1), Wisdom"); Console.Write(" ");
 bool success4 = true;
 while (success4 == true)
 {
@@ -204,17 +251,22 @@ while (success4 == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success4 = true;
     }
-    else if (amountwis <= 20 && amountwis >= 0)
+    else if (amountwis <= 20 && amountwis >= 1)
     {
         wis = amountwis;
         print("- You allocated " + wis + " into Wisdom, You then go on to the next stat");
         statpoints -= amountwis;
+        print("- You now have " + statpoints + " statpoints left");
         break;
+    }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
     }
 
 }
 
-print("- You begin to allocate your next stat (max 20, min ), giving your Intelligence"); Console.Write(" ");
+print("- You begin to allocate your next stat (max 20, min 1), giving your Intelligence"); Console.Write(" ");
 bool success5 = true;
 while (success5 == true)
 {
@@ -230,17 +282,22 @@ while (success5 == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success5 = true;
     }
-    else if (amountint <= 20 && amountint >= 0)
+    else if (amountint <= 20 && amountint >= 1)
     {
         intel = amountint;
         print("- You allocated " + intel + " into Intelligence, You then go on to the next stat");
         statpoints -= amountint;
+        print("- You now have " + statpoints + " statpoints left");
         break;
+    }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
     }
 
 }
 
-print("- You begin to allocate your next stat (max 20, min ), giving your Charisma"); Console.Write(" ");
+print("- You begin to allocate your next stat (max 20, min 1), giving your Charisma"); Console.Write(" ");
 bool success6 = true;
 while (success6 == true)
 {
@@ -256,16 +313,21 @@ while (success6 == true)
         print("- you realise that you dont have enough statpoints, and try something else");
         success6 = true;
     }
-    else if (amountcha <= 20 && amountcha >= 0)
+    else if (amountcha <= 20 && amountcha >= 1)
     {
         cha = amountcha;
         print("- You allocated " + cha + " into Charisma, You then go on to the next stat");
         statpoints -= amountcha;
         break;
     }
+    else if (statpoints == 0)
+    {
+        print("- You seem to have 0 statpoints left.");
+    }
 }
+
 Console.Clear();
-print("- The window refreshed and now its says your new found stats");
+print("- The window refreshed and now its says your newfound stats");
 Console.WriteLine();
 Console.WriteLine();
 
